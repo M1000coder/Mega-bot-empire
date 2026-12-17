@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Bot Empire — 10,000-bot hierarchy simulator</title>
+<meta name="description" content="Generate a hierarchical empire of thousands of virtual micro-specialist bots, plan a mission, simulate dispatch, verification and synthesis. Free, local, MIT.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/icon.svg">
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="eyebrow">FREE · LOCAL · MIT · NO ACCOUNT</p>
+    <h1>👑 Mega Bot Empire</h1>
+    <p class="sub">Bosses command divisions. Divisions command squads. Squads command thousands of micro-specialists.</p>
+  </div>
+  <div class="badge" id="sizeBadge">1,000 bots</div>
+</header>
+
+<main>
+  <section class="panel controls" aria-label="Empire controls">
+    <label>Empire size
+      <select id="size">
+        <option value="100">100 bots — squad empire</option>
+        <option value="1000" selected>1,000 bots — mega organisation</option>
+        <option value="10000">10,000 bots — full empire</option>
+        <option value="25000">25,000 bots — stress test</option>
+      </select>
+    </label>
+    <label>Focus domain
+      <select id="domain">
+        <option value="all">All domains</option>
+        <option value="code">Code</option><option value="video">Video</option>
+        <option value="business">Business</option><option value="science">Science</option>
+        <option value="life">Life</option><option value="security">Defensive security</option>
+        <option value="research">Research</option><option value="design">Design</option>
+      </select>
+    </label>
+    <label>Token budget
+      <input id="budget" type="number" value="250000" min="1000" step="1000">
+    </label>
+    <label>Parallel squads
+      <input id="parallel" type="range" min="3" max="64" value="24">
+      <span id="parallelOut">24</span>
+    </label>
+    <label class="wide">Mission
+      <textarea id="mission" rows="3">Build a free app, research competitors, design the interface, test security and prepare a launch video</textarea>
+    </label>
+    <div class="buttons wide">
+      <button id="generate" class="primary">⚔️ Generate empire</button>
+      <button id="plan">🧭 Plan mission</button>
+      <button id="run" class="primary">▶ Run simulation</button>
+      <button id="stop">⏹ Stop</button>
+    </div>
+    <p class="note wide">Simulation is local and free: virtual bots, no LLM calls. Optional real-AI execution below is capped and uses your own free/local endpoint.</p>
+  </section>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>🕸️ Command network</h2>
+      <canvas id="network" width="900" height="560" aria-label="Animated command network"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2>🏰 Organisation chart</h2>
+      <div id="orgChart"></div>
+      <h3>Selected bot</h3>
+      <pre id="botDetail">Generate an empire, then click a commander.</pre>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>📋 Mission plan</h2>
+      <div id="planOut">No plan yet.</div>
+    </div>
+    <div class="panel">
+      <h2>📡 Live dispatch log</h2>
+      <ol id="log" class="log"></ol>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>📦 Export the empire</h2>
+    <div class="buttons">
+      <button data-export="json">Organisation JSON</button>
+      <button data-export="markdown">Organisation Markdown</button>
+      <button data-export="claude">Claude agents</button>
+      <button data-export="chatgpt">ChatGPT pack</button>
+      <button data-export="gemini">Gemini pack</button>
+      <button data-export="muse">Muse pack</button>
+      <button data-export="copilot">Copilot pack</button>
+      <button data-export="cursor">Cursor pack</button>
+      <button data-export="ollama">Ollama Modelfile</button>
+      <button data-export="api">API JSON</button>
+    </div>
+    <textarea id="exportOut" rows="10" readonly placeholder="Export appears here."></textarea>
+    <div class="buttons"><button id="download">⬇ Download export</button><button id="copy">Copy</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>🤖 Optional real AI (capped)</h2>
+    <p class="note">Run at most 12 selected specialists through your own Ollama local server or a free OpenRouter model with your key. Key stays in this tab's memory only. Thousands of real LLM bots are never free — the empire simulates them, then executes only the chosen few.</p>
+    <div class="controls inline">
+      <label>Endpoint
+        <select id="aiEndpoint">
+          <option value="ollama">Ollama local (http://localhost:11434)</option>
+          <option value="openrouter">OpenRouter free model (your key)</option>
+        </select>
+      </label>
+      <label>Model <input id="aiModel" value="llama3.1"></label>
+      <label>API key (OpenRouter only) <input id="aiKey" type="password" autocomplete="off" placeholder="memory only"></label>
+      <label>Real agents <input id="aiCount" type="number" min="1" max="12" value="3"></label>
+    </div>
+    <div class="buttons"><button id="runAi">Run capped real agents</button></div>
+    <pre id="aiOut">Not run.</pre>
+  </section>
+</main>
+<footer>Virtual hierarchy simulator + mission planner. Human approval stays mandatory for external, irreversible, paid or sensitive actions.</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
